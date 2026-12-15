@@ -55,7 +55,17 @@ class Manager:
     def generate_apartment_events_report(
         self, apartment_key: str, only_unsolved: bool = True
     ) -> List[ApartmentEvent]:
-        """Generate a report of apartment events for a given apartment key."""
+        """Generate a report of apartment events for a given apartment key.
+
+        Args:
+        ----
+            apartment_key (str): The key of the apartment.
+            only_unsolved (bool): Set to False to include resolved events. Defaults to True.
+
+        Returns:
+        -------
+            List[ApartmentEvent]: The loaded events matching the apartment and status filter.
+        """
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
         return [
@@ -99,6 +109,11 @@ class Manager:
         Returns:
         -------
             float | None: The total cost in PLN or None if the key is unknown.
+
+        Example:
+        ----
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment_costs("apart-polanka", year=2025, month=1)
         """
         if month is not None and (month < 1 or month > 12):
             raise ValueError("Month must be between 1 and 12")
@@ -148,7 +163,17 @@ class Manager:
     def create_tenants_settlements(
         self, apartment_settlement: ApartmentSettlement
     ) -> List[TenantSettlement] | None:
-        """Create tenant settlements based on the apartment settlement."""
+        """Create tenant settlements based on the apartment settlement.
+
+        Args:
+        ----
+            apartment_settlement (ApartmentSettlement): The monthly costs to split equally among tenants.
+
+        Returns:
+        -------
+            List[TenantSettlement] | None: One settlement per tenant, an empty list if there
+                are no tenants, or None if the apartment key is unknown.
+        """
         if apartment_settlement.month < 1 or apartment_settlement.month > 12:
             raise ValueError("Month must be between 1 and 12")
         if apartment_settlement.apartment not in self.apartments:
@@ -255,6 +280,11 @@ class Manager:
         Returns:
         -------
             float: The annual balance.
+
+        Example:
+        ----
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
         """
         total_income = sum(
             transfer.amount_pln
@@ -278,6 +308,11 @@ class Manager:
         Returns:
         -------
             bool: True if the apartment has at least one bill for the given period.
+
+        Example:
+        ----
+            >>> manager = Manager(Parameters())
+            >>> manager.has_any_bills("apart-polanka", year=2025, month=1)
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -311,6 +346,11 @@ class Manager:
         Returns:
         -------
             bool: True if the name appears on the blacklist.
+
+        Example:
+        ----
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist(tenant_name="Jan Nowak")
         """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name

@@ -46,7 +46,16 @@ class Apartment(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Apartment"]:
-        """Load apartments from a JSON file and return a dictionary of Apartment instances."""
+        """Load apartments from a JSON file.
+
+        Args:
+        ----
+            file_path (str): The path to the JSON file containing apartment records.
+
+        Returns:
+        -------
+            Dict[str, Apartment]: Apartments indexed by their keys from the JSON file.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -69,7 +78,16 @@ class Tenant(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Tenant"]:
-        """Load tenants from a JSON file and return a dictionary of Tenant instances."""
+        """Load tenants from a JSON file.
+
+        Args:
+        ----
+            file_path (str): The path to the JSON file containing tenant records.
+
+        Returns:
+        -------
+            Dict[str, Tenant]: Tenants indexed by their keys from the JSON file.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
